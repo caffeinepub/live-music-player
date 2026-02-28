@@ -1,0 +1,332 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/JetBrainsMono.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sora";
+  src: url("/assets/fonts/Sora.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Gerrod's Sound Magnet — Deep navy + electric blue + dark amber */
+    --background: 0.07 0.018 255;
+    --foreground: 0.94 0.012 245;
+    --card: 0.10 0.022 255;
+    --card-foreground: 0.94 0.012 245;
+    --popover: 0.10 0.022 255;
+    --popover-foreground: 0.94 0.012 245;
+    --primary: 0.65 0.22 220;
+    --primary-foreground: 0.07 0.018 255;
+    --secondary: 0.16 0.025 255;
+    --secondary-foreground: 0.85 0.012 245;
+    --muted: 0.14 0.02 255;
+    --muted-foreground: 0.52 0.018 255;
+    --accent: 0.72 0.18 55;
+    --accent-foreground: 0.07 0.018 255;
+    --destructive: 0.62 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+    --border: 0.20 0.022 255;
+    --input: 0.20 0.022 255;
+    --ring: 0.65 0.22 220;
+
+    --chart-1: 0.65 0.22 220;
+    --chart-2: 0.72 0.18 55;
+    --chart-3: 0.68 0.2 160;
+    --chart-4: 0.70 0.2 290;
+    --chart-5: 0.78 0.16 85;
+
+    --sidebar: 0.09 0.02 255;
+    --sidebar-foreground: 0.94 0.012 245;
+    --sidebar-primary: 0.65 0.22 220;
+    --sidebar-primary-foreground: 0.07 0.018 255;
+    --sidebar-accent: 0.16 0.025 255;
+    --sidebar-accent-foreground: 0.85 0.012 245;
+    --sidebar-border: 0.20 0.022 255;
+    --sidebar-ring: 0.65 0.22 220;
+
+    /* Custom tokens */
+    --electric-blue: 0.65 0.22 220;
+    --electric-blue-bright: 0.72 0.25 215;
+    --amber-hot: 0.72 0.18 55;
+    --amber-dark: 0.60 0.16 50;
+    --navy-deep: 0.07 0.018 255;
+    --navy-mid: 0.10 0.022 255;
+    --navy-lift: 0.14 0.025 255;
+    --navy-panel: 0.12 0.024 255;
+    --green-signal: 0.72 0.18 145;
+    --red-alert: 0.62 0.22 25;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Sora", sans-serif;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: oklch(0.10 0.022 255);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.65 0.22 220 / 0.4);
+    border-radius: 2px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(0.65 0.22 220 / 0.7);
+  }
+}
+
+/* ───────────────────────────── Neon text ─────────────────────────────────── */
+.neon-blue {
+  color: oklch(0.72 0.25 215);
+  text-shadow: 0 0 12px oklch(0.65 0.22 220 / 0.8), 0 0 30px oklch(0.65 0.22 220 / 0.4);
+}
+
+.neon-amber {
+  color: oklch(0.78 0.18 55);
+  text-shadow: 0 0 12px oklch(0.72 0.18 55 / 0.8), 0 0 30px oklch(0.72 0.18 55 / 0.4);
+}
+
+.neon-green {
+  color: oklch(0.72 0.18 145);
+  text-shadow: 0 0 10px oklch(0.72 0.18 145 / 0.7);
+}
+
+/* ───────────────────────────── Panel borders ─────────────────────────────── */
+.panel-border-blue {
+  border: 1px solid oklch(0.65 0.22 220 / 0.35);
+  box-shadow: 0 0 20px oklch(0.65 0.22 220 / 0.08), inset 0 0 20px oklch(0.65 0.22 220 / 0.03);
+}
+
+.panel-border-amber {
+  border: 1px solid oklch(0.72 0.18 55 / 0.4);
+  box-shadow: 0 0 20px oklch(0.72 0.18 55 / 0.1), inset 0 0 20px oklch(0.72 0.18 55 / 0.04);
+}
+
+.panel-border-green {
+  border: 1px solid oklch(0.72 0.18 145 / 0.35);
+  box-shadow: 0 0 15px oklch(0.72 0.18 145 / 0.08);
+}
+
+/* ───────────────────────────── Glow effects ──────────────────────────────── */
+.glow-blue {
+  box-shadow: 0 0 30px oklch(0.65 0.22 220 / 0.5), 0 0 60px oklch(0.65 0.22 220 / 0.2);
+}
+
+.glow-amber {
+  box-shadow: 0 0 30px oklch(0.72 0.18 55 / 0.6), 0 0 60px oklch(0.72 0.18 55 / 0.25);
+}
+
+.glow-amber-intense {
+  box-shadow: 0 0 40px oklch(0.72 0.18 55 / 0.8), 0 0 80px oklch(0.72 0.18 55 / 0.4), 0 0 120px oklch(0.72 0.18 55 / 0.15);
+}
+
+/* ───────────────────────────── Waveform bars ─────────────────────────────── */
+@keyframes bar-dance {
+  0%, 100% { transform: scaleY(0.15); }
+  50% { transform: scaleY(1); }
+}
+
+.viz-bar {
+  transform-origin: bottom;
+  animation: bar-dance 0.6s ease-in-out infinite;
+}
+
+/* ───────────────────────────── Chip pulse ────────────────────────────────── */
+@keyframes chip-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(0.7); }
+}
+
+.chip-dot {
+  animation: chip-pulse 1.2s ease-in-out infinite;
+}
+
+/* ───────────────────────────── Magnet rings ──────────────────────────────── */
+@keyframes ring-expand {
+  0% { transform: scale(0.3); opacity: 0.9; }
+  100% { transform: scale(1); opacity: 0; }
+}
+
+.magnet-ring {
+  animation: ring-expand 2s ease-out infinite;
+}
+
+/* ───────────────────────────── Speaker pulse ─────────────────────────────── */
+@keyframes speaker-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+.speaker-cone {
+  animation: speaker-pulse 0.8s ease-in-out infinite;
+}
+
+/* ───────────────────────────── Signal rings ──────────────────────────────── */
+@keyframes signal-ripple {
+  0% { transform: scale(0.8); opacity: 0.8; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+.signal-ring {
+  animation: signal-ripple 1.5s ease-out infinite;
+}
+
+/* ───────────────────────────── Scrolling ticker ──────────────────────────── */
+@keyframes ticker-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.ticker-inner {
+  animation: ticker-scroll 18s linear infinite;
+  white-space: nowrap;
+  display: inline-flex;
+  gap: 4rem;
+}
+
+/* ───────────────────────────── Stabilizer wave ───────────────────────────── */
+@keyframes stab-wave {
+  0%, 100% { d: path("M0,20 Q25,5 50,20 Q75,35 100,20 Q125,5 150,20 Q175,35 200,20"); }
+  50% { d: path("M0,20 Q25,35 50,20 Q75,5 100,20 Q125,35 150,20 Q175,5 200,20"); }
+}
+
+/* ───────────────────────────── Battery glow ──────────────────────────────── */
+@keyframes battery-glow {
+  0%, 100% { box-shadow: 0 0 10px oklch(0.65 0.22 220 / 0.4); }
+  50% { box-shadow: 0 0 25px oklch(0.65 0.22 220 / 0.8), 0 0 50px oklch(0.65 0.22 220 / 0.3); }
+}
+
+.battery-glow {
+  animation: battery-glow 2s ease-in-out infinite;
+}
+
+/* ───────────────────────────── Super power flicker ──────────────────────── */
+@keyframes thunder-flash {
+  0%, 90%, 100% { opacity: 1; }
+  92%, 96% { opacity: 0.3; }
+}
+
+.thunder-active {
+  animation: thunder-flash 3s ease-in-out infinite;
+}
+
+/* ───────────────────────────── Scanning line ─────────────────────────────── */
+@keyframes scan-line {
+  0% { top: 0%; }
+  100% { top: 100%; }
+}
+
+.scan-line {
+  animation: scan-line 3s linear infinite;
+}
+
+/* ───────────────────────────── Number ticker ─────────────────────────────── */
+@keyframes number-flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.data-flicker {
+  animation: number-flicker 0.5s ease-in-out infinite;
+}
+
+/* ───────────────────────────── Super power active ───────────────────────── */
+.super-power-on {
+  background: radial-gradient(ellipse at 50% 50%, oklch(0.72 0.18 55 / 0.06) 0%, transparent 70%);
+}
+
+/* ───────────────────────────── EQ Slider custom ─────────────────────────── */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: oklch(0.65 0.22 220);
+  box-shadow: 0 0 8px oklch(0.65 0.22 220 / 0.7);
+  transition: all 0.15s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.3);
+  box-shadow: 0 0 14px oklch(0.65 0.22 220);
+}
+
+/* ───────────────────────────── Keyframes ─────────────────────────────────── */
+@keyframes shimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 8s linear infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes ping-slow {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+.animate-ping-slow {
+  animation: ping-slow 2s ease-out infinite;
+}
+
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
